@@ -14,8 +14,15 @@
   <meta property="og:url" content="https://tvalva.com/" />
   <meta property="og:locale" content="de_DE" />
   <meta property="og:locale:alternate" content="en_US" />
-  <meta name="twitter:card" content="summary" />
-  <link rel="icon" type="image/png" href="favicon-480.png" sizes="480x480" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:image" content="https://tvalva.com/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="TVALVA – Eigene Plattformen, KI-Automatisierung und Webplattformen aus Frankfurt am Main" />
+  <meta name="twitter:image" content="https://tvalva.com/assets/og-image.jpg" />
+  <link rel="icon" type="image/png" href="assets/favicon-32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="assets/favicon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <script>
     // Alte Sprungmarken (z. B. tvalva.com/#platforms) auf die neuen Bereiche weiterleiten
     (function () {
@@ -327,7 +334,7 @@
 
     <footer class="bottom">
       <span>© 2026 TVALVA Solutions GmbH · Frankfurt am Main</span>
-      <nav aria-label="Rechtliches">
+      <nav aria-label="Rechtliches" data-aria-de="Rechtliches" data-aria-en="Legal">
         <a href="mailto:info@tvalva.com">info@tvalva.com</a>
         <a href="impressum.html" data-de="Impressum" data-en="Imprint">Impressum</a>
         <a href="datenschutz.html" data-de="Datenschutz" data-en="Privacy Policy">Datenschutz</a>
@@ -350,6 +357,7 @@
         nodes.forEach(function (el) { var v = el.getAttribute("data-" + lang); if (v !== null) el.innerHTML = v; });
         toggle.querySelectorAll(".lang-opt").forEach(function (o) { o.classList.toggle("active", o.dataset.l === lang); });
         document.title = TITLES[lang];
+        document.querySelectorAll("[data-aria-" + lang + "]").forEach(function (el) { el.setAttribute("aria-label", el.getAttribute("data-aria-" + lang)); });
         try { localStorage.setItem("TVALVA-lang", lang); } catch (e) {}
       }
       var start = "de";
